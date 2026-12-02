@@ -56,6 +56,18 @@ repository or the installed plugin. CI uses the packaged checks and tests.
    Only `plugins/toonkit` is installed by either marketplace; tests remain outside.
    Extract it and run `validation/run.py --plugin-root <extracted>/plugins/toonkit`
    to validate the exact packaged runtime. No user's earlier run is needed.
+
+   For the OpenAI public directory, build the submission ZIP and upload only it
+   to the portal (review cases and form values: `docs/openai-submission.md`):
+
+   ```sh
+   python3 -B scripts/release.py build --target openai --out /tmp/toonkit-release
+   ```
+
+   It holds the plugin contents at the ZIP root (`.codex-plugin/plugin.json`,
+   `.mcp.json`, `assets/logo.png`, `skills/`) with the approved listing's app id,
+   contact and policy URLs, writes `SHA256SUMS-openai` and rejects listing fields
+   over the directory limits.
 5. Review the diff, validation result and live limitations before merging to the
    marketplace's default branch. Default-branch content is distribution content;
    CI by itself does not protect it before a direct push. Configure required PR

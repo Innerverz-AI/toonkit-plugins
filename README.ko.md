@@ -97,7 +97,9 @@ plugins/toonkit/
   skills/toonkit-motion-mv/            Motion-graphics MV workflow, spec, mvkit toolkit, motion kit
   skills/previz/                       Previz scene workflow over the toonkit_previz_* tools
 validation/                           Development tests; not skill runtime inputs
-scripts/release.py                     Version/path checks and reproducible archive
+scripts/release.py                     Version/path checks, reproducible archive, OpenAI submission ZIP
+scripts/openai/logo.png                OpenAI directory listing icon (512×512)
+docs/openai-submission.md              OpenAI review cases and portal form values
 .github/workflows/validate.yml         CI checks and tag-matched artifacts
 ```
 

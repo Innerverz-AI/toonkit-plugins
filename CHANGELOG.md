@@ -33,6 +33,10 @@
   same key returned the same `seq` (`replayed`). 3D generation was quoted only (no
   charge). Production MCP and the skill's routing in a fresh session are
   unverified.
+- Release: `scripts/release.py build --target openai` builds the OpenAI directory
+  submission ZIP (plugin contents at the root, `mcpServers: "./.mcp.json"`, listing
+  icon and URLs of the approved 0.3.0 listing). The Codex subtitle is now
+  "MCP toolkit for AI animation" (30-character directory limit).
 - CI runs Ubuntu on `ubuntu-24.04`: `ubuntu-latest` (26.04) no longer provides
   Python 3.9.
 

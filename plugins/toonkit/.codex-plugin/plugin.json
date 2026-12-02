@@ -15,7 +15,7 @@
   },
   "interface": {
     "displayName": "Toonkit",
-    "shortDescription": "Create images and videos with Toonkit.",
+    "shortDescription": "MCP toolkit for AI animation",
     "longDescription": "Connect your Toonkit account to generate images and videos and work with canvases using the server-provided generation guide.",
     "developerName": "Innerverz",
     "category": "Productivity",
