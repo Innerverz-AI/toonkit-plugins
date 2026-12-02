@@ -1,7 +1,7 @@
 {
   "name": "toonkit",
   "version": "0.4.0",
-  "description": "Generate images and videos and work with Toonkit canvases through MCP.",
+  "description": "Plan and produce AI animation with Toonkit: generate images and videos, lay out shots on canvases, and block 3D previz scenes through MCP.",
   "author": {
     "name": "Innerverz"
   },

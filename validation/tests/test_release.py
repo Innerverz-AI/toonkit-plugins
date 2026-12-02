@@ -139,14 +139,16 @@ class OpenAISubmission(unittest.TestCase):
             logo = z.read('assets/logo.png')
         self.assertEqual(manifest, {
             'name': self.APP, 'version': codex['version'],
-            'description': 'Generate images and videos and work with Toonkit canvases through MCP.',
+            'description': 'Plan and produce AI animation with Toonkit: generate images and videos, lay out '
+                           'shots on canvases, and block 3D previz scenes through MCP.',
             'author': {'name': 'Innerverz', 'email': 'cs@toonkit.io'},
             'homepage': 'https://toonkit.io', 'skills': './skills/', 'mcpServers': './.mcp.json',
             'interface': {
                 'displayName': 'Toonkit', 'shortDescription': 'MCP toolkit for AI animation',
-                'longDescription': 'Connect your Toonkit account to generate images and videos and work with '
-                                   'canvases using the server-provided generation guide.',
-                'developerName': 'Innerverz', 'category': 'Productivity', 'capabilities': ['Write'],
+                'longDescription': 'Toonkit is an AI animation production tool. Connect your Toonkit account to '
+                                   'generate images and videos, organize shots on canvases, and block 3D previz '
+                                   'scenes with characters and cameras, then export cuts as reference videos.',
+                'developerName': 'Innerverz', 'category': 'Creativity', 'capabilities': ['Write'],
                 'websiteURL': 'https://toonkit.io',
                 'defaultPrompt': ['Create an image with Toonkit.', 'Help me work with a Toonkit canvas.'],
                 'supportURL': 'https://toonkit.io/ko',

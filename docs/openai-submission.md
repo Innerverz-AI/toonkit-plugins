@@ -16,7 +16,7 @@ Source: [Submit plugins](https://developers.openai.com/plugins/deploy/submission
 | Plugin ZIP | `toonkit-<version>-openai.zip` |
 | Display name / subtitle | Toonkit / MCP toolkit for AI animation |
 | Developer | Innerverz (`author.email` cs@toonkit.io) |
-| Category / capabilities | Productivity / Write |
+| Category / capabilities | Creativity / Write |
 | Website | https://toonkit.io |
 | Support | https://toonkit.io/ko |
 | Privacy policy | https://toonkit.io/ko/privacy-policy |
