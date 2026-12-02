@@ -27,11 +27,14 @@
   editor tab): a new scene, a walk-toward-camera cut framed FS → MS and a
   low-angle 90° orbit cut, read back with `camera.describeShot` and frame
   captures, then both cuts exported (1280×720, 24 fps, 144 and 96 frames,
-  decoded). A batch queued with no tab stayed `PENDING` and was applied once the
-  tab opened without resending; resending with the same key returned the same
-  `seq` (`replayed`); a wrong argument rejected the whole batch with its
-  `commandIndex`. 3D generation was quoted only (no charge). Production MCP is
+  decoded). A batch queued with no tab stayed `PENDING` and was processed once the
+  tab opened, without resending (it was rejected: one argument did not match the
+  schema, and the whole batch failed with its `commandIndex`); resending with the
+  same key returned the same `seq` (`replayed`). 3D generation was quoted only (no
+  charge). Production MCP and the skill's routing in a fresh session are
   unverified.
+- CI runs Ubuntu on `ubuntu-24.04`: `ubuntu-latest` (26.04) no longer provides
+  Python 3.9.
 
 ## 0.3.0 — 2026-09-30
 

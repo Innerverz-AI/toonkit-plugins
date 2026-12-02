@@ -68,6 +68,7 @@ follows the project manager's AI production workflow.
 
 Look before reporting, as the guide's "Look, then fix" step says (describe the shot, capture the first,
 middle and last frame of each cut). Export each requested cut with `toonkit_previz_export_cut`; the
-result is a video media item the user owns, which a later AI stage can use as a reference. Report in the
+result is a video media item the user owns. Before a later AI stage uses it as a reference, confirm
+through that stage's model contract or estimate that the model accepts it. Report in the
 user's language: what is in the scene, each cut and what it shows, what you assumed, which paid steps
 ran (with credits) and the scene `url`. Separate verified from unverified.
