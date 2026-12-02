@@ -23,6 +23,15 @@
 - Validation: the compiler, bridge and export suites are removed; `validation/run.py`
   checks syntax, links and the previz frontmatter and runs the motion-MV suite. It no
   longer takes `--cache`/`--fetch`, and CI no longer installs `three`.
+- Live check (macOS, Claude Code, development MCP with Previz enabled, one open
+  editor tab): a new scene, a walk-toward-camera cut framed FS → MS and a
+  low-angle 90° orbit cut, read back with `camera.describeShot` and frame
+  captures, then both cuts exported (1280×720, 24 fps, 144 and 96 frames,
+  decoded). A batch queued with no tab stayed `PENDING` and was applied once the
+  tab opened without resending; resending with the same key returned the same
+  `seq` (`replayed`); a wrong argument rejected the whole batch with its
+  `commandIndex`. 3D generation was quoted only (no charge). Production MCP is
+  unverified.
 
 ## 0.3.0 — 2026-09-30
 
