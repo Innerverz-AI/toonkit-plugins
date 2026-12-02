@@ -1,7 +1,7 @@
 {
   "name": "toonkit",
-  "version": "0.3.0",
-  "description": "Generate images and videos and work with Toonkit canvases through MCP.",
+  "version": "0.4.0",
+  "description": "Plan and produce AI animation with Toonkit: generate images and videos, lay out shots on canvases, and block 3D previz scenes through MCP.",
   "author": {
     "name": "Innerverz"
   },
@@ -15,10 +15,10 @@
   },
   "interface": {
     "displayName": "Toonkit",
-    "shortDescription": "Create images and videos with Toonkit.",
-    "longDescription": "Connect your Toonkit account to generate images and videos and work with canvases using the server-provided generation guide.",
+    "shortDescription": "MCP toolkit for AI animation",
+    "longDescription": "Toonkit is an AI animation production tool. Connect your Toonkit account to generate images and videos, organize shots on canvases, and block 3D previz scenes with characters and cameras, then export cuts as reference videos.",
     "developerName": "Innerverz",
-    "category": "Productivity",
+    "category": "Creativity",
     "capabilities": [
       "Write"
     ],

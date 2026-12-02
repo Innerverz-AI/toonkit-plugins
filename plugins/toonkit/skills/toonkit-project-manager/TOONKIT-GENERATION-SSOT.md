@@ -1,6 +1,6 @@
 # ToonKit Generation SSOT
 
-**Nature of this document**: Judgment guidance for actual AI image/video/voice generation through ToonKit MCP. Read once before the AI stage; reuse unchanged guidance through that run. Deterministic 3D previz authoring and browser-runtime export use the 3dref skill and do not require this document. The reader is an agent, not a human. Rules are environment-independent, not a tutorial or repository of session-specific trial and error.
+**Nature of this document**: Judgment guidance for actual AI image/video/voice generation through ToonKit MCP. Read once before the AI stage; reuse unchanged guidance through that run. Previz 3D scene authoring and cut export use the previz skill and do not require this document. The reader is an agent, not a human. Rules are environment-independent, not a tutorial or repository of session-specific trial and error.
 
 **Scope**: judgment rules only. Model ids, specs, prices, style lists and scope availability are dynamic — read them from the surface's `list_models`, `estimate_credits` and the connection itself, never from this document. Rules were reconciled with the live generation guide and service code on 2026-09-23.
 
@@ -278,7 +278,7 @@ Even with reference images unifying the look, frame-timing technique, coloring m
 
 | Free | Paid |
 |---|---|
-| `canvas_list_models`, `playground_list_models`, `list_voices`, `estimate_credits`, `playground_estimate_credits`, `get_credit_balance`, `create_canvas`, `canvas_add_media_node`/`add_text_node`/`add_generation_node`, `canvas_connect`/`disconnect`, `canvas_update_generation_node`/`update_text_node`, `canvas_delete_nodes`, `canvas_group_nodes`, `canvas_reference3d_*` (including 3D export rendering), `get_canvas`, `get_canvas_mutation`, `list_canvases`, `rename_canvas`, `delete_canvas`, `list_generations`, `get_generation`, `list_assets`, `get_media`, `create_upload` (issuing the presigned URL is free; the uploaded file becomes a billing input only once used in a generation) | `canvas_generate_image`/`generate_video`/`generate_voice`, `toonkit_generate_image`/`generate_video` (Playground), `retry_generation` |
+| `canvas_list_models`, `playground_list_models`, `list_voices`, `estimate_credits`, `playground_estimate_credits`, `get_credit_balance`, `create_canvas`, `canvas_add_media_node`/`add_text_node`/`add_generation_node`, `canvas_connect`/`disconnect`, `canvas_update_generation_node`/`update_text_node`, `canvas_delete_nodes`, `canvas_group_nodes`, Previz editing, frame capture and cut export (`previz_*`; Previz 3D generation and rigging are paid — see the previz skill), `get_canvas`, `get_canvas_mutation`, `list_canvases`, `rename_canvas`, `delete_canvas`, `list_generations`, `get_generation`, `list_assets`, `get_media`, `create_upload` (issuing the presigned URL is free; the uploaded file becomes a billing input only once used in a generation) | `canvas_generate_image`/`generate_video`/`generate_voice`, `toonkit_generate_image`/`generate_video` (Playground), `retry_generation` |
 
 ### G-3. Estimating procedure
 
@@ -355,7 +355,7 @@ Every generate call requires `idempotencyKey` and `maxCredits`. Set `maxCredits`
 
 ### I-8. MCP mutation queueing behavior
 
-Canvas mutations made over MCP queue as `PENDING` until one of the user's open Canvas tabs applies them (`appliedThroughSeq < latestSeq` means work remains). Follow them with `get_canvas_mutation`. While no tab can apply them, receipts carry `blockedReason` / `blockedHint`: relay the hint (usually: open the canvas). A PENDING receipt is not completion. General canvas authoring stays MCP-only. Scoped exception: the dedicated 3dref workflow requires a visible browser editor/timeline during MCP authoring and uses the normal browser Save/Export runtime. That exception permits presentation/rendering, never mouse/keyboard scene authoring or general canvas UI manipulation. Follow its saved-state barrier and do not resubmit admitted pending edits.
+Canvas mutations made over MCP queue as `PENDING` until one of the user's open Canvas tabs applies them (`appliedThroughSeq < latestSeq` means work remains). Follow them with `get_canvas_mutation`. While no tab can apply them, receipts carry `blockedReason` / `blockedHint`: relay the hint (usually: open the canvas). A PENDING receipt is not completion. General canvas authoring stays MCP-only. Previz scenes follow the same pattern in the user's open Previz editor tab (`toonkit_previz_get_mutation`); do not resubmit admitted pending edits.
 
 ### I-9. Watermark
 

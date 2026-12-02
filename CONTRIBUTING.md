@@ -6,21 +6,19 @@ and production MCP endpoint. Preserve their host-specific presentation fields.
 
 ## Validate a change
 
-Requirements: Python 3.9+, Node 20+ and npm. No account or AI credits are required
-for these offline tests. Choose writable cache/work directories outside the plugin:
+Requirements: Python 3.9+, Node 20+ and ffmpeg with libvpx-vp9. No account or AI
+credits are required for these offline tests. Choose a writable work directory
+outside the plugin:
 
 ```sh
 python3 -B scripts/release.py check
-npm install --prefix /tmp/toonkit-cache/runtime --cache /tmp/toonkit-cache/npm --ignore-scripts --no-audit --no-fund three@0.184.0
-python3 -B validation/run.py --cache /tmp/toonkit-cache --work /tmp/toonkit-validation --fetch
+python3 -B validation/run.py --work /tmp/toonkit-validation
 python3 -B validation/tests/test_release.py
 ```
 
-`--fetch` downloads missing checksum-pinned public motion assets. Omit it when
-cached. [Validation details](validation/README.md) distinguish calculated, saved,
-decoded and human-reviewed evidence. These tests are release work, not additional
+[Validation details](validation/README.md) describe what the offline suite covers. These tests are release work, not additional
 steps in each user's skill execution. Never commit logs, customer canvas IDs,
-compiled shots, credentials, source-asset caches or `node_modules`.
+Previz scene links, credentials, short-lived media URLs or `node_modules`.
 
 If installed, run host validators without installing the plugin:
 
@@ -31,11 +29,7 @@ claude plugin validate .
 
 Also run Codex's `plugin-creator/scripts/validate_plugin.py` and
 `skill-creator/scripts/quick_validate.py` from the skill installations on that
-development host. `quick_validate.py` reports the 3dref skill's `hooks`
-frontmatter key as unexpected: that key is Claude Code's documented skill hook
-field, and Codex loads the skill and ignores it (check with
-`codex debug prompt-input` in a checkout). Treat that one report as expected;
-any other finding is a failure. They are optional developer tools, not dependencies of this
+development host. Any finding is a failure. They are optional developer tools, not dependencies of this
 repository or the installed plugin. CI uses the packaged checks and tests.
 
 ## Version and prepare
@@ -45,12 +39,11 @@ repository or the installed plugin. CI uses the packaged checks and tests.
    CHANGELOG entry and update both README languages when behavior changes.
    Do not add versions to the marketplace entries or local `+codex` cachebusters.
 2. Before 1.0, increment minor for an incompatible spec/runtime or feature release;
-   increment patch for compatible fixes. Existing compiled runs must use their
-   matching original runtime; do not overwrite a run to migrate it.
-3. Run the checks above. For renderer/profile changes, additionally follow the
-   skill's [profile maintenance](plugins/toonkit/skills/3dref/references/preflight.md)
-   and perform a fresh live Export. Record the tested host and limits in the review;
-   do not treat mocks as live browser/OAuth evidence.
+   increment patch for compatible fixes.
+3. Run the checks above. For previz skill changes, additionally run a short live
+   scenario against a Previz-enabled MCP (scene, camera, cut export; paid steps
+   only up to the quote). Record the tested host and limits in the review; do not
+   treat offline checks as live browser/OAuth evidence.
 4. Build without installing or publishing:
 
    ```sh
@@ -63,6 +56,18 @@ repository or the installed plugin. CI uses the packaged checks and tests.
    Only `plugins/toonkit` is installed by either marketplace; tests remain outside.
    Extract it and run `validation/run.py --plugin-root <extracted>/plugins/toonkit`
    to validate the exact packaged runtime. No user's earlier run is needed.
+
+   For the OpenAI public directory, build the submission ZIP and upload only it
+   to the portal (review cases and form values: `docs/openai-submission.md`):
+
+   ```sh
+   python3 -B scripts/release.py build --target openai --out /tmp/toonkit-release
+   ```
+
+   It holds the plugin contents at the ZIP root (`.codex-plugin/plugin.json`,
+   `.mcp.json`, `assets/logo.png`, `skills/`) with the approved listing's app id,
+   contact and policy URLs, writes `SHA256SUMS-openai` and rejects listing fields
+   over the directory limits.
 5. Review the diff, validation result and live limitations before merging to the
    marketplace's default branch. Default-branch content is distribution content;
    CI by itself does not protect it before a direct push. Configure required PR
@@ -82,13 +87,8 @@ Keep explicit versions synchronized because Claude uses them for update detectio
 
 ## Host boundaries
 
-The compiler and bridge are shared; browser APIs are not. Codex uses retained tool
-memory plus its visible browser helper. Claude Code uses the cold-process relay
-and normal Claude browser operations documented in `references/direct.md`. Keep
-that route testable without Codex APIs. Its payload hook is declared only in the
-3dref skill frontmatter so it exists only in sessions that invoke that skill;
-do not move it to a plugin-level hook file: that would run for every Toonkit
-tool call in every session, and Codex's plugin specification lists hooks among
-its default component discovery. `test_bridge.mjs` executes the exact
-declared hook command. A manifest validation pass does not prove
-fresh installation, OAuth, actual browser operation or rendered artistic quality.
+Both hosts use the same `toonkit_previz_*` MCP tools; the previz skill carries no
+scripts or hooks. Edits and renders run in the user's open Previz editor tab, so
+neither host drives the browser for scene authoring. A manifest validation pass
+does not prove fresh installation, OAuth, actual editor operation or rendered
+artistic quality.

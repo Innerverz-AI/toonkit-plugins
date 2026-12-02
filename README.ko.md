@@ -6,10 +6,9 @@ Toonkit의 이미지·영상 생성과 Canvas 작업을 위한 **Skill 3종 + MC
 하나의 `plugins/toonkit`을 Codex와 Claude Code가 공유합니다. MCP 서버는 Toonkit에서
 운영하므로 사용자가 별도 서버를 실행할 필요는 없습니다.
 
-간단한 프리비즈는 기본 MCP 경로를, 접촉·벽 롤·몸 리타이밍은 공용 컴파일러를 사용합니다.
-컴파일러는 최종 키프레임의 공간·인물 동작·카메라 연출을 검산합니다.
+프리비즈는 서버의 `toonkit_previz_*` 도구와 사용자가 열어 둔 Previz 편집기 탭으로 작업합니다.
 현재 패키지 버전은 [CHANGELOG](CHANGELOG.md), 검증 범위는 [validation](validation/README.md)을
-참고하세요. 두 클라이언트의 새 설치·OAuth, Claude 브라우저 Export는 라이브 검증이 남아 있습니다.
+참고하세요. 두 클라이언트의 새 설치·OAuth는 라이브 검증이 남아 있습니다.
 이 저장소는 호스트가 운영하는 공식 플러그인 디렉터리에 등록되어 있지 않습니다.
 
 ## 준비
@@ -19,19 +18,11 @@ Toonkit의 이미지·영상 생성과 Canvas 작업을 위한 **Skill 3종 + MC
   **Allow connected apps** 활성화
 - 유료 생성에 사용할 크레딧. 필요하면 연결 설정에서 사용 한도를 지정합니다.
 
-`3dref` 프리비즈에는 다음이 추가로 필요합니다.
+`previz`에는 다음이 추가로 필요합니다.
 
-- 클라이언트가 조작할 수 있는 로그인된 브라우저
-  (Codex는 브라우저 도구, Claude Code는 [Claude in Chrome](https://code.claude.com/docs/en/chrome))
-- 계산이 필요한 컴파일러·릴레이 경로에는 Python 3.9 이상, Node 20 이상과 npm이 필요합니다.
-  간단한 기본 MCP 작업에는 이 로컬 의존성이 필요하지 않습니다. 컴파일러는 고정 버전
-  `three@0.184.0`과 필요한 공개 모션 파일을 쓰기 가능한 캐시에 받고 체크섬을 검증합니다.
-  이후 캐시가 있으면 씬 작성 전 계산은 오프라인으로 실행할 수 있습니다.
-  실제 씬 작성·전달에는 브라우저와 MCP 연결이 필요합니다.
-- Codex의 메모리 유지 런처는 POSIX 셸을 사용합니다. 다른 호스트는 Python/Node 릴레이를
-  사용하며, 다른 운영체제는 별도 실행 검증이 필요합니다. Claude Code에서 릴레이의 페이로드
-  훅도 POSIX 셸(Windows는 Git Bash)을 사용하며, 셸이 없으면 페이로드를 직접 전달하는 방식으로
-  돌아갑니다.
+- Previz가 켜진 Toonkit 연결과 승인된 Previz 권한
+- 브라우저 탭에 열어 둔 해당 장면의 Previz 편집기(편집과 렌더는 그 탭에서 실행됩니다)
+- 3D 생성·리깅·영상 기반 모션 캡처는 크레딧을 쓰며, 그 기능을 제공하는 연결에서만 보입니다.
 
 `toonkit-motion-mv`에는 다음이 추가로 필요합니다.
 
@@ -47,7 +38,7 @@ Toonkit의 이미지·영상 생성과 Canvas 작업을 위한 **Skill 3종 + MC
 |---|---|
 | `toonkit-project-manager` | Toonkit 이미지·영상·음성 작업에서 켜집니다. 제작을 계획하고, 유료 작업 전에 크레딧을 견적하고, 생성을 실행해 Canvas로 전달합니다. |
 | `toonkit-motion-mv` | Toonkit 캐릭터로 만드는 2D 애니 모션그래픽 영상. 명시적으로 요청하거나 project manager가 넘겨줄 때만 씁니다. 비트에 맞춘 샷 계획, 크로마키 배경 캐릭터 시트·포즈 스틸·짧은 셀애니 플레이트 생성, 키잉·리타임, HyperFrames + GSAP 결정적 합성을 로컬에서 MP4로 렌더합니다. |
-| `3dref` | 3D 프리비즈. MCP로 Toonkit 3D Reference 씬(배치·모션·카메라)을 만들고, 화면에 띄운 에디터에서 레퍼런스 영상을 내보냅니다. 명시적으로 요청할 때만 씁니다(Codex `$3dref`, Claude Code `/toonkit:3dref`). |
+| `previz` | 3D 프리비즈(previz, 3D 장면). MCP로 Toonkit Previz 장면에 대역·동작·카메라·컷을 만들고, 프레임을 확인한 뒤 컷마다 MP4로 내보냅니다. 유료인 3D 생성·리깅·모션 캡처는 견적을 보여 주고 확인을 받은 뒤에만 실행합니다. |
 
 ## 설치
 
@@ -83,7 +74,7 @@ claude plugin install toonkit@toonkit --scope user
 - “이 Toonkit Canvas에서 사용할 이미지 모델과 옵션을 확인해줘.”
 - “이 이미지로 영상을 만들 때 필요한 크레딧을 먼저 알려줘.”
 - “내 Toonkit 캐릭터와 키네틱 타이포로 128 BPM에 맞춘 12초 2D 애니 모션그래픽 인트로를 만들어줘.”
-- “3dref로 캐릭터가 천천히 물러나는 카메라를 향해 걸어오는 6초 16:9 프리비즈를 만들어줘.”
+- “캐릭터가 천천히 물러나는 카메라를 향해 걸어오는 6초 16:9 프리비즈를 만들어줘.”
 
 project-manager Skill은 생성 전에 서버의 `toonkit_get_generation_guide`를 읽습니다.
 모델 목록, 가격, 상세 생성 규칙은 서버가 관리하고, 번들된 문서에는 판단 규칙만 담습니다.
@@ -104,9 +95,11 @@ plugins/toonkit/
   .claude-plugin/plugin.json           Claude Code manifest + MCP configuration
   skills/toonkit-project-manager/      Production planning, cost gates, AI generation
   skills/toonkit-motion-mv/            Motion-graphics MV workflow, spec, mvkit toolkit, motion kit
-  skills/3dref/                        Shared compiler, runtime/relay, references
+  skills/previz/                       Previz scene workflow over the toonkit_previz_* tools
 validation/                           Development tests; not skill runtime inputs
-scripts/release.py                     Version/path checks and reproducible archive
+scripts/release.py                     Version/path checks, reproducible archive, OpenAI submission ZIP
+scripts/openai/logo.png                OpenAI directory listing icon (512×512)
+docs/openai-submission.md              OpenAI review cases and portal form values
 .github/workflows/validate.yml         CI checks and tag-matched artifacts
 ```
 
@@ -117,26 +110,11 @@ OAuth 클라이언트 ID는 지정하지 않습니다. Toonkit이
 [Client ID Metadata Document](https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization#client-id-metadata-documents)(CIMD)를
 지원하므로 Codex와 Claude Code가 각자 공개한 메타데이터 문서로 스스로 식별하며, 별도 등록 절차가 없습니다.
 
-`3dref`는 연결된 MCP의 전체 기능을 유지합니다. 간단한 프리셋·카메라 키, 기존 씬 수정,
-다른 카탈로그 객체와 기존 업로드 에셋은 [기본 MCP 경로](plugins/toonkit/skills/3dref/references/native.md)를
-사용합니다. 실제 카탈로그와 사용자 요청이 범위를 결정하며 소스 베이크는 필요하지 않습니다.
-
-접촉·몸 리타이밍 등 계산이 필요한 스톡 휴먼 연출에는 `3dref-production-v2`와 공용 브리지를
-사용합니다. Codex는 페이로드를 도구 메모리에 유지하고 Claude Code는 `scripts/direct.py`로
-동일 요청을 전달하며, 메인 대화에서는 3dref 스킬의 훅이 요청·응답 페이로드를 모델 밖에서
-처리합니다. Claude의 브라우저 도구는 Codex 브라우저 API와 구분합니다. 릴레이는 여전히
-Codex의 메모리 유지 런타임보다 모델 전달 횟수가 많으며, 두 호스트의 기존 호출 정책은 유지합니다.
-
-컴파일러는 화면에 필요한 단순 박스·스톡 휴먼·카메라 하나로 유한 지지면, 벽 롤 방향,
-몸과 이동의 공통 슬로모, 프레이밍·충돌·최종 키를 검산합니다. 의도된 보폭 과장은 명시하고,
-기본 정지 관측은 참고 사항으로 전달합니다. IK나 예술적 품질을 보증하지 않습니다.
-이 컴파일러의 지원 범위가 다른 MCP 기능을 금지하지 않습니다.
-
-렌더러 프로필은 계산 방식과 공개 소스 근거를 기록하며 JS 파일명으로 제작을 막지 않습니다.
-베이크에 필요한 FBX 변경이나 실제 명령·씬 비호환은 해당 작업에 한정해 확인합니다.
-사용자 실행마다 웹을 역분석하거나 개발 테스트를 돌리지 않습니다. Export는 미클릭과
-클릭 여부 불명을 구분해 복구합니다. 저장 검증에서 생략된 타이밍은 에디터와 출력으로
-확인합니다. 결정적 프리비즈는 AI 생성 크레딧을 사용하지 않습니다.
+previz Skill은 세션마다 서버의 Previz 가이드를 한 번 읽고, 명령 목록·한도·가격을 복사해 두지 않습니다.
+장면 편집, 프레임 캡처, 컷 내보내기는 크레딧을 쓰지 않습니다. 크레딧을 쓰는 도구(3D 생성, 리깅,
+영상 기반 모션 캡처)는 먼저 견적을 보여 주고 확인을 받은 뒤에만 실행하며, 응답을 놓치면 같은 멱등 키로
+복구합니다. Canvas의 3D Reference 노드는 편집기에서 사람이 편집합니다. Previz가 켜진 서버는 그 노드용
+도구를 제공하지 않습니다.
 
 이전에 고정 클라이언트 ID(`toonkit-codex`, `toonkit-claude-code`)로 연결했다면 그 연결은 계속 동작합니다.
 플러그인으로 인증하면 별도 연결이 하나 더 생기므로, 필요 없으면
@@ -144,19 +122,10 @@ Codex의 메모리 유지 런타임보다 모델 전달 횟수가 많으며, 두
 
 ## 검증 범위
 
-- 오프라인 검증: 공간·모션·시간·저장 일치·실패 복구, 매 단계 새 프로세스로 실행하는
-  릴레이 전체 전달, 선언된 스킬 훅을 그대로 실행하는 Claude Code 스풀 릴레이(스텁 안전성,
-  대형·오류 결과 포함), 런처와 브라우저를 결합한 Export 준비 실패 복구 포함
-- Codex 라이브 확인: 3인·벽 롤·슬로모의 저장 씬과 연결된 실제 Export, 기본 MCP
-  카탈로그 작업. 정확한 결과는 릴리스 검증 근거를 참고하세요. 모든 샷·업데이트·호스트를
-  보증하는 검증은 아닙니다.
-- Claude Code 라이브 확인(0.2.3, macOS, 새 `claude -p` 프로세스, 운영 MCP): 스킬 훅 등록과
-  새 캔버스에서 15초 1인 샷의 스풀 컴파일 릴레이(스풀 요청 50건, 호스트 출력 한도를 넘는
-  48만 자 읽기 포함, 모델 재입력 없음), 보이는 에디터 Export 1회와 디코딩된 출력 일치,
-  그룹화. Claude Code 서브에이전트 안에서는 스킬 훅이 실행되지 않아 일반 릴레이를 씁니다.
-- 라이브 검증이 남은 항목: 두 클라이언트 새 설치·OAuth(Claude 확인은 기존 인증 사용),
-  Git Bash 유무별 Windows Claude Code를 포함한 다른 운영체제, 유료 생성. 결정적 테스트가
-  모델의 계획 지침 이행률을 측정하는 것은 아닙니다. 인증 설정은 유지합니다.
+- 오프라인 검증: 패키지 구성, 문서 링크, previz Skill frontmatter. previz Skill에는 로컬 코드가 없습니다.
+- previz 라이브 확인(0.4.0, macOS, Claude Code, Previz가 켜진 개발 MCP, 도구 직접 호출): CHANGELOG 항목을 참고하세요.
+  Previz가 켜진 운영 MCP, 새 세션에서 Skill이 실제로 선택되는지, 두 클라이언트 새 설치·OAuth, 다른 운영체제,
+  실제 유료 Previz 생성은 검증 전입니다.
 
 - Motion-MV(0.3.0): 분석(정지·동작 구간, 스미어 창, 크로마 평탄도), 스필 제거·알파 키잉, 프레임 단위 리타임, 외곽선,
   박 위상, 가사 스냅, 순환 동작 리타임, shotkit 빌드, 플랜·모션 토큰 린트를 오프라인으로 검증합니다. 라이브 검증(macOS,

@@ -1,5 +1,46 @@
 # Changelog
 
+## 0.4.0 — 2026-12-02
+
+- **Breaking:** the `3dref` skill is removed with its compiler, runtime/relay,
+  journal, engine profile, motion bake, browser export and Claude Code spool hook.
+  A server with Previz enabled no longer offers the `toonkit_canvas_reference3d_*`
+  tools it drove; canvas 3D Reference nodes are edited by a person in their editor.
+  Earlier compiled runs are not migrated.
+- New shared skill `previz` for Previz 3D scenes (previz, 프리비즈, 3D scene) over the
+  `toonkit_previz_*` tools: read the server guide once per session, reuse describe
+  results while `coreVersion` is unchanged, place props with `asset.place`, wait on
+  `toonkit_previz_get_mutation` without resending while no editor tab is attached,
+  and report scenes and cut exports. It carries no copy of server limits or prices,
+  and no scripts or hooks.
+- Money: Previz editing, capture and export are free; 3D generation, rigging and
+  video-to-motion capture spend credits. The skill decides from each tool's live
+  description, quotes first, starts only after confirmation and reuses the
+  idempotency key to recover. The project manager no longer says previz is
+  credit-free across the board.
+- `toonkit-project-manager` routes previz/3D scene requests to the new skill; its
+  delivery and SSOT notes follow the Previz editor-tab model.
+- Validation: the compiler, bridge and export suites are removed; `validation/run.py`
+  checks syntax, links and the previz frontmatter and runs the motion-MV suite. It no
+  longer takes `--cache`/`--fetch`, and CI no longer installs `three`.
+- Live check (macOS, Claude Code, development MCP with Previz enabled, one open
+  editor tab): a new scene, a walk-toward-camera cut framed FS → MS and a
+  low-angle 90° orbit cut, read back with `camera.describeShot` and frame
+  captures, then both cuts exported (1280×720, 24 fps, 144 and 96 frames,
+  decoded). A batch queued with no tab stayed `PENDING` and was processed once the
+  tab opened, without resending (it was rejected: one argument did not match the
+  schema, and the whole batch failed with its `commandIndex`); resending with the
+  same key returned the same `seq` (`replayed`). 3D generation was quoted only (no
+  charge). Production MCP and the skill's routing in a fresh session are
+  unverified.
+- Release: `scripts/release.py build --target openai` builds the OpenAI directory
+  submission ZIP (plugin contents at the root, `mcpServers: "./.mcp.json"`, listing
+  icon and URLs of the approved 0.3.0 listing). The Codex subtitle is now
+  "MCP toolkit for AI animation" (30-character directory limit), the category is
+  Creativity, and the descriptions state the main purpose: AI animation production.
+- CI runs Ubuntu on `ubuntu-24.04`: `ubuntu-latest` (26.04) no longer provides
+  Python 3.9.
+
 ## 0.3.0 — 2026-09-30
 
 - New shared skill `toonkit-motion-mv`: 2D anime motion-graphics videos in which

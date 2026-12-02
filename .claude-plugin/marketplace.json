@@ -7,7 +7,7 @@
     {
       "name": "toonkit",
       "source": "./plugins/toonkit",
-      "description": "Generate images and videos and work with Toonkit canvases through MCP."
+      "description": "Plan and produce AI animation with Toonkit: generate images and videos, lay out shots on canvases, and block 3D previz scenes through MCP."
     }
   ],
   "metadata": {

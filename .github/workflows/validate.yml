@@ -16,7 +16,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest]
+        # ubuntu-latest (26.04) no longer ships Python 3.9, the supported floor.
+        os: [ubuntu-24.04, macos-latest]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -37,10 +38,8 @@ jobs:
         env:
           RELEASE_TAG: ${{ github.ref_name }}
         run: python3 -B scripts/release.py check --tag "$RELEASE_TAG"
-      - name: Prepare isolated dependency cache
-        run: npm install --prefix "$RUNNER_TEMP/toonkit-cache/runtime" --cache "$RUNNER_TEMP/toonkit-cache/npm" --ignore-scripts --no-audit --no-fund three@0.184.0
-      - name: Test compiler, both bridges and export guards
-        run: python3 -B validation/run.py --cache "$RUNNER_TEMP/toonkit-cache" --work "$RUNNER_TEMP/toonkit-validation" --fetch
+      - name: Test skill package and motion-MV toolkit
+        run: python3 -B validation/run.py --work "$RUNNER_TEMP/toonkit-validation"
       - name: Test packaging and build
         run: |
           python3 -B validation/tests/test_release.py
