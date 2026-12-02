@@ -56,12 +56,12 @@ class Release(unittest.TestCase):
                 release.check()
 
     def test_missing_referenced_document_fails(self):
-        (release.PLUGIN / 'skills/3dref/references/body-motion.md').unlink()
+        (release.PLUGIN / 'skills/toonkit-project-manager/references/ai-production.md').unlink()
         with self.assertRaisesRegex(ValueError, 'Broken document link'):
             release.check()
 
     def test_private_environment_data_is_rejected(self):
-        file = release.PLUGIN / 'skills/3dref/references/private.md'
+        file = release.PLUGIN / 'skills/previz/private.md'
         file.write_text('/' + 'Users' + '/example/previous-scene.json')
         with self.assertRaisesRegex(ValueError, 'Local environment'):
             release.check()
@@ -72,7 +72,7 @@ class Release(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Unexpected plugin content'):
             release.check()
         shutil.rmtree(folder)
-        (release.PLUGIN / 'skills/3dref/external.md').symlink_to(self.root / 'LICENSE')
+        (release.PLUGIN / 'skills/previz/external.md').symlink_to(self.root / 'LICENSE')
         with self.assertRaisesRegex(ValueError, 'symlinks'):
             release.check()
 
@@ -98,11 +98,7 @@ class Release(unittest.TestCase):
                 self.assertEqual(hashlib.sha256(z.read(name)).hexdigest(), digest)
             self.assertFalse(any('/evidence/' in n or '__pycache__' in n or '/node_modules/' in n for n in z.namelist()))
             z.extractall(dest)
-        # Imports/paths must resolve in the extracted runtime from an unrelated cwd.
-        for script in ['compiler.py', 'direct.py']:
-            proc = subprocess.run([sys.executable, '-B', str(dest / 'plugins/toonkit/skills/3dref/scripts' / script), '--help'],
-                                  cwd=self.temp.name, capture_output=True, text=True)
-            self.assertEqual(proc.returncode, 0, proc.stderr)
+        self.assertTrue((dest / 'plugins/toonkit/skills/previz/SKILL.md').is_file())
         proc = subprocess.run([sys.executable, '-B', str(dest / 'scripts/release.py'), 'check'],
                               cwd=self.temp.name, capture_output=True, text=True)
         self.assertEqual(proc.returncode, 0, proc.stderr)

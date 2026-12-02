@@ -69,7 +69,7 @@ def check(tag=None):
     require(re.search(r'^## ' + re.escape(version) + r'(?:\s|$)',
                       (ROOT / 'CHANGELOG.md').read_text(encoding='utf-8'), re.M), 'Missing version changelog')
     require({p.name for p in (PLUGIN / 'skills').iterdir() if p.is_dir()} ==
-            {'3dref', 'toonkit-motion-mv', 'toonkit-project-manager'}, 'Shared skill set changed')
+            {'previz', 'toonkit-motion-mv', 'toonkit-project-manager'}, 'Shared skill set changed')
     files = plugin_files()
     for path in files:
         text = path.read_text(encoding='utf-8')
@@ -100,7 +100,7 @@ def build(out):
     # Include only development sources, never arbitrary test logs or compiled runs.
     patterns = ['scripts/*.py', 'validation/README.md', 'validation/run.py',
                 'validation/tests/*.py', 'validation/tests/*.mjs',
-                'validation/fixtures/*.json', '.github/workflows/*.yml']
+                '.github/workflows/*.yml']
     for pattern in patterns:
         for path in sorted(ROOT.glob(pattern)):
             require(not path.is_symlink(), 'Source archive cannot include symlinks')
