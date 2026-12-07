@@ -6,7 +6,7 @@ Toonkit의 이미지·영상 생성과 Canvas 작업을 위한 **Skill 3종 + MC
 하나의 `plugins/toonkit`을 Codex와 Claude Code가 공유합니다. MCP 서버는 Toonkit에서
 운영하므로 사용자가 별도 서버를 실행할 필요는 없습니다.
 
-프리비즈는 서버의 `toonkit_previz_*` 도구와 사용자가 열어 둔 Previz 편집기 탭으로 작업합니다.
+프리비즈는 서버의 `toonkit_previz_*` 도구와 사용자가 열어 둔 Previz 편집기 탭으로 작업합니다. 0.5.0은 요청한 편집 작업별로 전용 도구가 연결에 표시되어야 합니다.
 현재 패키지 버전은 [CHANGELOG](CHANGELOG.md), 검증 범위는 [validation](validation/README.md)을
 참고하세요. 두 클라이언트의 새 설치·OAuth는 라이브 검증이 남아 있습니다.
 이 저장소는 호스트가 운영하는 공식 플러그인 디렉터리에 등록되어 있지 않습니다.

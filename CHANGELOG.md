@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.0 — Unreleased
+
+- The Previz skill requires individually listed scene editing tools. It checks that the tools needed for a request are available before changing the scene.
+
 ## 0.4.0 — 2026-12-02
 
 - **Breaking:** the `3dref` skill is removed with its compiler, runtime/relay,

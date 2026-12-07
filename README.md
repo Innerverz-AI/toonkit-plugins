@@ -7,7 +7,7 @@ Generate images and videos and work with Toonkit canvases from **Codex** or
 connection to Toonkit. No local MCP server is required.
 
 Previz work goes through the server's `toonkit_previz_*` tools and the user's open
-Previz editor tab. See [CHANGELOG](CHANGELOG.md) for the current package version and
+Previz editor tab. Version 0.5.0 requires the server to list a dedicated tool for each requested edit. See [CHANGELOG](CHANGELOG.md) for the current package version and
 [validation](validation/README.md) for measured coverage. Fresh installation and
 OAuth in both clients still need live verification.
 This repository is not listed in a host-managed official plugin directory.
