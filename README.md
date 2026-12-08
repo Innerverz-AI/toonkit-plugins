@@ -131,10 +131,10 @@ plugin creates a separate connection; disconnect the old one in
 
 - Offline checks cover packaging, document links and the previz skill frontmatter.
   The previz skill has no local code.
-- Live previz check (0.4.0, macOS, Claude Code, development MCP with Previz
-  enabled; tools called directly): see the CHANGELOG entry. Production MCP with
-  Previz, the skill's routing in a fresh session, fresh plugin installation/OAuth
-  in both clients, other operating systems and actual paid Previz generation remain
+- Live previz checks (macOS, Claude Code, tools called directly): 0.4.0 on the
+  development MCP and 0.5.0 on the production MCP (scene, stand-in, full-shot camera,
+  cut, frame capture and cut export); see the CHANGELOG entries. The skill's routing
+  in a fresh session, fresh plugin installation/OAuth in both clients, other operating systems and actual paid Previz generation remain
   unverified.
 
 - Motion-MV (0.3.0): offline suite for analysis (spans, smear windows, flat-chroma

@@ -3,6 +3,7 @@
 ## 0.5.0 — Unreleased
 
 - The Previz skill requires individually listed scene editing tools. It checks that the tools needed for a request are available before changing the scene, takes action names and arguments from each tool's schema or `toonkit_previz_get_reference`, and follows the server's Previz guide as the authority.
+- Live check (2026-12-08, macOS, Claude Code, production MCP, one open editor tab, no paid tools): create a scene, place a stand-in character and a camera, frame a full shot, add a 72-frame cut, describe the shot, capture three frames and export the cut to a 1920×1080 MP4. Every request applied on the first send; the credit balance did not change. The skill's routing in a fresh session, the reviewer connection and other hosts remain unverified.
 
 ## 0.4.0 — 2026-12-02
 

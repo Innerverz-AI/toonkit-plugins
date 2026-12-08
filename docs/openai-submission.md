@@ -5,9 +5,10 @@ enter it in the OpenAI portal. Build the ZIP with
 `python3 -B scripts/release.py build --target openai --out <dir>`.
 
 Cases 1–4 were drafted for 0.4.0. Confirm their tools are available to the reviewer,
-including the estimate and generation tools flagged in that submission. Case 5 proposes
-the 0.5.0 tool names. Before submitting, replace its tool list with the calls observed
-in a successful production run on the reviewer connection.
+including the estimate and generation tools flagged in that submission. Case 5 lists, in
+first-call order, the 0.5.0 calls observed in a successful production run on 2026-12-08
+(Claude Code, developer connection, open editor tab). Confirm it on the reviewer
+connection before submitting.
 Source: [Submit plugins](https://developers.openai.com/plugins/deploy/submission).
 
 ## Portal form values
@@ -35,7 +36,7 @@ Source: [Submit plugins](https://developers.openai.com/plugins/deploy/submission
 | 2 | Check credits before work | How many Toonkit credits do I have, and what would a 5-second video cost? | `toonkit_get_credit_balance`, `toonkit_playground_list_models`, `toonkit_estimate_credits` | Reports the balance and a quote; starts no generation. |
 | 3 | Build on a canvas | Make a new Toonkit canvas called "Rain scene" and add an image generation node for a rainy street, but don't generate yet. | `toonkit_create_canvas`, `toonkit_canvas_list_models`, `toonkit_canvas_add_generation_node` | Creates the canvas and a parked generation node; charges nothing; returns the canvas link. |
 | 4 | Image to video | Turn my last Toonkit image into a 5-second video where the camera slowly pushes in. | `toonkit_list_generations`, `toonkit_estimate_credits`, `toonkit_generate_video`, `toonkit_get_generation` | Finds the image, quotes the cost, asks before spending, then generates and returns the video link. |
-| 5 | Previz 3D scene **(verify on production)** | Block out a Toonkit previz scene: place a character, frame a full shot with a camera, create a cut, and export the cut. | `toonkit_previz_get_guide`, `toonkit_previz_create_scene`, `toonkit_previz_get_scene`, `toonkit_previz_asset_place`, `toonkit_previz_camera_frame`, `toonkit_previz_cut_add`, `toonkit_previz_get_mutation`, `toonkit_previz_export_cut` | Creates the scene, applies camera and blocking edits in the open editor tab, exports the cut (no credits) and reports the scene and export. |
+| 5 | Previz 3D scene | Block out a Toonkit previz scene: place a character, frame a full shot with a camera, create a cut, and export the cut. | `toonkit_previz_get_guide`, `toonkit_previz_create_scene`, `toonkit_previz_get_scene`, `toonkit_previz_asset_place`, `toonkit_previz_get_mutation`, `toonkit_previz_camera_frame`, `toonkit_previz_cut_add`, `toonkit_previz_inspect`, `toonkit_previz_capture_frames`, `toonkit_previz_export_cut` | Creates the scene, places the character and camera in the open editor tab, frames a full shot, adds the cut, checks the shot and its first, middle and last frames, exports the cut (no credits) and reports the scene and export. |
 
 ## Negative cases (3)
 

@@ -123,9 +123,9 @@ previz Skill은 세션마다 서버의 Previz 가이드를 한 번 읽고, 명�
 ## 검증 범위
 
 - 오프라인 검증: 패키지 구성, 문서 링크, previz Skill frontmatter. previz Skill에는 로컬 코드가 없습니다.
-- previz 라이브 확인(0.4.0, macOS, Claude Code, Previz가 켜진 개발 MCP, 도구 직접 호출): CHANGELOG 항목을 참고하세요.
-  Previz가 켜진 운영 MCP, 새 세션에서 Skill이 실제로 선택되는지, 두 클라이언트 새 설치·OAuth, 다른 운영체제,
-  실제 유료 Previz 생성은 검증 전입니다.
+- previz 라이브 확인(macOS, Claude Code, 도구 직접 호출): 0.4.0은 개발 MCP, 0.5.0은 운영 MCP에서 장면·대역·풀샷 카메라·컷·
+  프레임 캡처·컷 내보내기를 확인했습니다. CHANGELOG 항목을 참고하세요. 새 세션에서 Skill이 실제로
+  선택되는지, 두 클라이언트 새 설치·OAuth, 다른 운영체제, 실제 유료 Previz 생성은 검증 전입니다.
 
 - Motion-MV(0.3.0): 분석(정지·동작 구간, 스미어 창, 크로마 평탄도), 스필 제거·알파 키잉, 프레임 단위 리타임, 외곽선,
   박 위상, 가사 스냅, 순환 동작 리타임, shotkit 빌드, 플랜·모션 토큰 린트를 오프라인으로 검증합니다. 라이브 검증(macOS,
