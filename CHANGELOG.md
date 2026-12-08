@@ -2,7 +2,7 @@
 
 ## 0.5.0 — Unreleased
 
-- The Previz skill requires individually listed scene editing tools. It checks that the tools needed for a request are available before changing the scene.
+- The Previz skill requires individually listed scene editing tools. It checks that the tools needed for a request are available before changing the scene, takes action names and arguments from each tool's schema or `toonkit_previz_get_reference`, and follows the server's Previz guide as the authority.
 
 ## 0.4.0 — 2026-12-02
 

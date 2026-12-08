@@ -17,11 +17,15 @@ name ends with the documented name.
   permission) and help them reconnect. `INSUFFICIENT_SCOPE` means the same: reconnect and approve.
 - **Canvas 3D Reference nodes** are edited by a person in their editor, not by this skill: a server
   with Previz enabled does not offer tools for them. Offer a Previz scene instead.
-- Read `toonkit_previz_get_guide` once per session. Before creating a scene or starting a
-  sequence of edits, find a listed tool for each required operation. If a tool is missing,
-  tell the user which part of the request is unavailable before changing the scene.
+- **Read `toonkit_previz_get_guide` once per session**, before the first edit, and follow it. Do not
+  copy its numbers into plans or memory as fixed values; it is the authority. Before creating a scene
+  or starting a sequence of edits, find a listed tool for each required operation. If a tool is
+  missing, tell the user which part of the request is unavailable before changing the scene.
 - Call each operation through its own tool using the advertised input schema. For props and
   stand-ins, use the asset placement tool with a built-in or registered asset id.
+- **Never guess an action or argument name.** Take them from the tool's input schema; for an action,
+  argument, default or range the schema does not show, call `toonkit_previz_get_reference` (with
+  that `tool`) and use what it returns.
 
 ## Sending and waiting
 
